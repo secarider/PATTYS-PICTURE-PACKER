@@ -5,6 +5,7 @@
 Patty now has **two main jobs**:
 
 ### 1. Image Shrink Pass
+
 Patty scans the current folder for:
 
 * PNG
@@ -20,6 +21,7 @@ For each image it:
 * **never modifies or deletes the original files**
 
 ### 2. Storage Tarball Builder
+
 Patty can also build plain **storage tarballs** from the current working directory.
 
 These tarballs are:
@@ -64,9 +66,11 @@ For storage tarballs, Patty is equally conservative:
 Patty now offers three main paths:
 
 ### 1. Shrink Images
+
 Runs the normal PNG / JPG / JPEG optimization pass.
 
 ### 2. Build Patty Products Storage Tarball
+
 Builds a plain `.tar` bundle from Patty-generated outputs only, such as:
 
 * `PATTY_IMG_*`
@@ -76,6 +80,7 @@ Builds a plain `.tar` bundle from Patty-generated outputs only, such as:
 This is useful when you want to pack up the results of a Patty run without including the originals.
 
 ### 3. Build General Working-Dir Storage Tarball
+
 Builds a plain `.tar` bundle from **user-selected items in the current working directory**.
 
 This mode is broader than image shrinking and can bundle:
@@ -199,127 +204,169 @@ After a Patty shrink pass, folder contains:
 
 Patty can bundle those into a plain storage tarball such as:
 
+```
 CurrentFolder_PATTY_STORAGE_YYYY-MM-DD_HHMM.tar
+```
 
 Outcome:
 
-easy to store
-easy to move
-originals remain outside the bundle unless you deliberately include them elsewhere
-Example 4: General Working-Dir Storage Bundle
+* easy to store
+* easy to move
+* originals remain outside the bundle unless you deliberately include them elsewhere
+
+---
+
+### Example 4: General Working-Dir Storage Bundle
 
 Folder contains a mix of:
 
-pictures
-notes
-side folders
-assorted working files
+* pictures
+* notes
+* side folders
+* assorted working files
 
 Patty can let the user select items from the working directory and bundle them into a plain tarball such as:
 
+```
 CurrentFolder_OTHER_STORAGE_YYYY-MM-DD_HHMM.tar
+```
 
 Outcome:
 
-convenient storage container
-works even if no image shrink pass was run
-useful for mixed-content working folders
-Output Behavior
-Image Outputs
+* convenient storage container
+* works even if no image shrink pass was run
+* useful for mixed-content working folders
 
-Outputs are named:
+---
 
-PATTY_IMG_<original_filename>
+## Output Behavior
 
-Working files stored in:
+### Image Outputs
 
-PATTY_IMAGE_META/
+* Outputs are named:
 
-Ledger file:
+  ```
+  PATTY_IMG_<original_filename>
+  ```
 
-PATTY_IMAGE_LEDGER.csv
+* Working files stored in:
+
+  ```
+  PATTY_IMAGE_META/
+  ```
+
+* Ledger file:
+
+  ```
+  PATTY_IMAGE_LEDGER.csv
+  ```
 
 Ledger tracks:
 
-original file
-output file
-original size
-new size
-percent change
-tool used
-timestamp
-Tarball Behavior
-Patty Products Tarball
+* original file
+* output file
+* original size
+* new size
+* percent change
+* tool used
+* timestamp
 
-Bundles Patty-created outputs and run artifacts only.
+---
+
+## Tarball Behavior
+
+### Patty Products Tarball
 
 Typical naming:
 
+```
 CurrentFolder_PATTY_STORAGE_YYYY-MM-DD_HHMM.tar
-General Working-Dir Tarball
+```
 
-Bundles user-selected current-directory items.
+### General Working-Dir Tarball
 
 Typical naming:
 
+```
 CurrentFolder_<TAG>_STORAGE_YYYY-MM-DD_HHMM.tar
+```
 
 Examples:
 
+```
 CurrentFolder_OTHER_STORAGE_YYYY-MM-DD_HHMM.tar
 CurrentFolder_BOX1_STORAGE_YYYY-MM-DD_HHMM.tar
 CurrentFolder_MIXED_STORAGE_YYYY-MM-DD_HHMM.tar
-Important Note
+```
+
+### Important Note
 
 These tarballs are:
 
-plain .tar bundles
-not recompressed
-meant for storage, grouping, and transport
-not intended to magically make already-compressed files much smaller
-Safety
-Non-destructive by default
-Originals are never modified by image shrinking
-Outputs must prove they are smaller
-Failed or useless outputs are removed automatically
-Storage tarballs do not delete source files
-Storage tarballs are just bundles, not destructive conversions
-Requirements
-Required
-stat
-find
-awk
-tar
-Recommended
-pngquant
-jpegoptim
-Optional
-oxipng
+* **plain `.tar` bundles**
+* **not recompressed**
+* meant for **storage, grouping, and transport**
+* not intended to reduce file size
+
+---
+
+## Safety
+
+* **Non-destructive by default**
+* Originals are never modified by image shrinking
+* Outputs must prove they are smaller
+* Failed or useless outputs are removed automatically
+* Storage tarballs do **not** delete source files
+* Storage tarballs are just bundles, not destructive conversions
+
+---
+
+## Requirements
+
+### Required
+
+* `stat`
+* `find`
+* `awk`
+* `tar`
+
+### Recommended
+
+* `pngquant`
+* `jpegoptim`
+
+### Optional
+
+* `oxipng`
 
 Install (Debian / Ubuntu / Mint):
 
+```
 sudo apt update && sudo apt install pngquant jpegoptim tar -y
+```
 
-Summary
+---
+
+## Summary
 
 Patty is now both:
 
-a batch image optimizer with a strict “no gain, no keep” rule
-and a plain storage tarball builder for Patty products or other working-dir selections
+* a **batch image optimizer with a strict “no gain, no keep” rule**
+* and a **plain storage tarball builder for Patty products or other working-dir selections**
 
 It is most useful when:
 
-dealing with large, messy image collections
-cleaning up screenshots or downloaded assets
-reclaiming disk space without manual effort
-bundling Patty outputs for storage
-bundling selected working-dir items into plain storage tarballs
+* dealing with large, messy image collections
+* cleaning up screenshots or downloaded assets
+* reclaiming disk space without manual effort
+* bundling Patty outputs for storage
+* bundling selected working-dir items into plain storage tarballs
 
 It is intentionally conservative:
 
-no forced compression
-no blind overwrites
-no guessing
-no hidden destructive storage behavior
+* no forced compression
+* no blind overwrites
+* no guessing
+* no hidden destructive behavior
 
 Just measurable results and clean storage bundles.
