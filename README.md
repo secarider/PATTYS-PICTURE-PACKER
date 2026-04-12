@@ -1,4 +1,4 @@
-![PATTYS-PICTURE-PACKER_Logo](PATTY.png)
+![PATTYS-PICTURE-PACKER_Logo](patty.png)
 # PATTYS-PICTURE-PACKER
 
 ## What It Does
